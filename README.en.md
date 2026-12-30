@@ -35,7 +35,7 @@ Use `vMAJOR.MINOR.PATCH-phase.serial` with an optional `-mark`. For example, to 
 
 1. Set the version in `package.json` and `package-lock.json` to `0.1.0-alpha.2`. Add release notes in both `support-files/changelog/zh` and `support-files/changelog/en`.
 2. Once CI passes on `master`, run **Create Tag** in GitHub Actions with the full tag.
-3. The workflow creates the tag and starts **Release**, which uploads the tarball and `SHA256SUMS` to GitHub Releases. The npm job verifies and publishes the same tarball. The `alpha` phase uses the `alpha` channel; `release` maps to `latest`.
+3. The workflow creates the tag and starts **Release**, which uploads the tarball and `SHA256SUMS` to GitHub Releases. The npm job verifies and publishes the same tarball. Until the first stable release, newer `alpha`, `beta`, and `rc` builds without an extra suffix also update `latest` after download verification. After that, only `release` updates `latest`. Enable **Allow npm dist-tag** for the `release.yml` trusted publisher.
 
 ## License
 

@@ -35,7 +35,7 @@ npm run check:package
 
 1. 将 `package.json` 和 `package-lock.json` 的版本同步为 `0.1.0-alpha.2`，在 `support-files/changelog/zh` 和 `en` 下分别添加变更记录。
 2. 等待 `master` 的 CI 通过，在 GitHub Actions 中运行 **Create Tag**，输入完整标签。
-3. 工作流创建标签并启动 **Release**，将安装包和 `SHA256SUMS` 上传至 GitHub Release。npm 发布任务校验后发布同一份安装包。`alpha` 对应 npm 的 `alpha` 渠道，`release` 对应 `latest`。
+3. 工作流创建标签并启动 **Release**，将安装包和 `SHA256SUMS` 上传至 GitHub Release。npm 发布任务校验后发布同一份安装包。首次正式发布前，较新的无附加标记的 `alpha`、`beta`、`rc` 版本通过下载校验后也会更新 `latest`。此后只有 `release` 更新 `latest`。请为 `release.yml` 的 Trusted Publisher 启用 **Allow npm dist-tag**。
 
 ## 许可证
 
