@@ -37,6 +37,8 @@ npm run check:package
 2. 等待 `master` 的 CI 通过，在 GitHub Actions 中运行 **Create Tag**，输入完整标签。
 3. 工作流创建标签并启动 **Release**，将安装包和 `SHA256SUMS` 上传至 GitHub Release。npm 发布任务校验后发布同一份安装包。首次正式发布前，较新的无附加标记的 `alpha`、`beta`、`rc` 版本通过下载校验后也会更新 `latest`。此后只有 `release` 更新 `latest`。请为 `release.yml` 的 Trusted Publisher 启用 **Allow npm dist-tag**。
 
+如需补同步 `latest`，在 Actions → Release → Run workflow 选择 `master`，将 `sync_latest` 填为已发布的标签（如 `v0.1.0-beta.1`）。工作流比对 GitHub 和 npm 的安装包后仅更新 `latest`，不会重新发布。正常发版请留空。
+
 ## 许可证
 
 [AGPL-3.0-or-later](LICENSE)
