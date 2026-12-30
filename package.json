@@ -1,6 +1,6 @@
 {
     "name": "@infituit/opencode-sequential-thinking-reminder",
-    "version": "0.1.0-alpha.2",
+    "version": "0.1.0-beta.1",
     "type": "module",
     "description": "Session-scoped Sequential Thinking reminders for OpenCode",
     "main": "./dist/index.js",
