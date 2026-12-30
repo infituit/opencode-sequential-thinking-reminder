@@ -37,6 +37,8 @@ Use `vMAJOR.MINOR.PATCH-phase.serial` with an optional `-mark`. For example, to 
 2. Once CI passes on `master`, run **Create Tag** in GitHub Actions with the full tag.
 3. The workflow creates the tag and starts **Release**, which uploads the tarball and `SHA256SUMS` to GitHub Releases. The npm job verifies and publishes the same tarball. Until the first stable release, newer `alpha`, `beta`, and `rc` builds without an extra suffix also update `latest` after download verification. After that, only `release` updates `latest`. Enable **Allow npm dist-tag** for the `release.yml` trusted publisher.
 
+To retry a `latest` update, select `master` in Actions → Release → Run workflow and enter an existing tag (e.g. `v0.1.0-beta.1`) in `sync_latest`. This compares the GitHub and npm tarballs and updates only `latest` without republishing. Leave the field empty for normal releases.
+
 ## License
 
 [AGPL-3.0-or-later](LICENSE)
