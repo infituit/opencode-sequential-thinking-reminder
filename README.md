@@ -1,29 +1,42 @@
 # OpenCode Sequential Thinking Reminder
 
-Shows session-specific terminal reminders when reasoning parts accumulate without a Sequential Thinking call. It does not call the tool for you.
+简体中文 · [English](README.en.md)
 
-## Setup
+当 OpenCode 在同一会话中连续产生推理片段，却没有调用 Sequential Thinking 时，插件会在终端显示提醒。每个会话独立计数，调用工具后重置。插件不会替你调用工具。
 
-Use OpenCode 2.6.6 or later in the 2.x series. Configure your Sequential Thinking MCP server as `sequential-thinking` so its tool ID is `sequential-thinking_sequentialthinking`.
+## 安装
 
-After publication, add the package once to `plugins` in `opencode.jsonc` for both the server and terminal:
+1. 使用 OpenCode 2.6.6 或更新的 2.x 版本。
+2. 将 Sequential Thinking MCP 服务命名为 `sequential-thinking`，确保工具 ID 为 `sequential-thinking_sequentialthinking`。
+3. 在 `opencode.jsonc` 的 `plugins` 数组中追加以下包，保留已有插件。只需配置一次即可启用服务端和终端功能。
 
 ```json
 {
-  "plugins": ["@infituit/opencode-sequential-thinking-reminder@0.1.0-alpha.1"]
+  "plugins": ["@infituit/opencode-sequential-thinking-reminder@0.1.0-alpha.2"]
 }
 ```
 
-Remove any local copy before enabling the package to avoid duplicate notifications.
+如果之前手动安装过该插件，请移除本地副本或软链接，避免重复提醒。
 
-## Development
+## 本地验证
 
-With Node.js, npm and Bun installed, run `npm ci`, `npm test`, `npm run typecheck` and `npm run check:package`.
+安装 Node.js、npm 和 Bun 后，在仓库根目录运行：
 
-## Releases
+```sh
+npm ci
+npm test
+npm run typecheck
+npm run check:package
+```
 
-Use `vMAJOR.MINOR.PATCH-phase.serial` with an optional `-mark`. Match the unprefixed version in both npm manifests and add notes under `support-files/changelog/{zh,en}`. After CI passes on `master`, push the annotated version tag to build the GitHub Release. The npm workflow verifies the release tarball and publishes it under the phase name (`release` maps to `latest`).
+## 发布
 
-## License
+版本标签格式为 `v主版本.次版本.补丁-阶段.序号`，可追加 `-标记`。例如，发布 `v0.1.0-alpha.2` 时：
+
+1. 将 `package.json` 和 `package-lock.json` 的版本同步为 `0.1.0-alpha.2`，在 `support-files/changelog/zh` 和 `en` 下分别添加变更记录。
+2. 等待 `master` 的 CI 通过，在 GitHub Actions 中运行 **Create Tag**，输入完整标签。
+3. 工作流创建标签并启动 **Release**，将安装包和 `SHA256SUMS` 上传至 GitHub Release。npm 发布任务校验后发布同一份安装包。`alpha` 对应 npm 的 `alpha` 渠道，`release` 对应 `latest`。
+
+## 许可证
 
 [AGPL-3.0-or-later](LICENSE)

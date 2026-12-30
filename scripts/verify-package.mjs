@@ -24,6 +24,7 @@ const requiredTarballFiles = [
     "dist/rpc.js",
     "dist/rpc.d.ts",
     "README.md",
+    "README.en.md",
     "LICENSE",
 ]
 
